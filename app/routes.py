@@ -7,6 +7,10 @@ from app.models import Menu
 def home():
 	return jsonify({ "status": "ok" })
 
+@app.route('/health')
+def health():
+	return jsonify({ "status": "healthy", "version": "1.1" })
+
 @app.route('/menu')
 def menu():
     today = Menu.query.first()
