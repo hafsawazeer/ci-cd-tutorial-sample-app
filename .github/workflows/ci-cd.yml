@@ -40,8 +40,13 @@ jobs:
     runs-on: ubuntu-22.04
     needs: build-and-test
     if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+    container: ghcr.io/railwayapp/cli:latest
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 
     steps:
-      - name: Trigger Render Staging Deploy
-        run: |
-          curl -f -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to Railway Staging
+        run: railway up --detach
