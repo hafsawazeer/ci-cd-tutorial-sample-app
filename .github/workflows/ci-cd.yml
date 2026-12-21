@@ -49,4 +49,4 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Deploy to Railway Staging
-        run: railway up --detach
+        run: railway up --service ci-cd-tutorial-sample-app --detach
